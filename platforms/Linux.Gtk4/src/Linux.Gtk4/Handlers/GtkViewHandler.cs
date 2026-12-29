@@ -18,6 +18,9 @@ public abstract class GtkViewHandler<TVirtualView, TPlatformView> : ViewHandler<
 {
 	readonly GtkCssStyles _cssStyles = new();
 	readonly Dictionary<nint, (Gtk.StyleContext Context, Gtk.CssProvider Provider)> _cssProviders = new();
+#if NET10_0
+    GtkGesturePlatformManager? _gestureManager;
+#endif
 
 	public static new IPropertyMapper<IView, GtkViewHandler<TVirtualView, TPlatformView>> ViewMapper =
 		new PropertyMapper<IView, GtkViewHandler<TVirtualView, TPlatformView>>(ViewHandler.ViewMapper)
@@ -87,11 +90,33 @@ public abstract class GtkViewHandler<TVirtualView, TPlatformView> : ViewHandler<
 	{
 		var changed = ((IElementHandler)this).VirtualView != view;
 		if (changed)
+		{
 			LayoutGeneration++;
+#if NET10_0
+        	DisconnectGestures();
+#endif
+		}
 		base.SetVirtualView(view);
 		if (changed)
 			_pageAllocationObserver?.Invalidate();
+
+#if NET10_0
+		if (_gestureManager is null &&
+			VirtualView is Microsoft.Maui.Controls.View &&
+			PlatformView is not null)
+		{
+			_gestureManager = new GtkGesturePlatformManager(this);
+		}
+#endif
 	}
+
+#if NET10_0
+	private void DisconnectGestures()
+	{
+		_gestureManager?.Dispose();
+		_gestureManager = null;
+	}
+#endif
 
 	protected override void ConnectHandler(TPlatformView platformView)
 	{

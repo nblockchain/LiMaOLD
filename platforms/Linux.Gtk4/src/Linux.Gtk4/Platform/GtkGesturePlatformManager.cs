@@ -1,17 +1,25 @@
-#if NET11_0_OR_GREATER
 using System.Collections.Specialized;
 using Microsoft.Maui.Controls;
+#if NET11_0_OR_GREATER
 using Microsoft.Maui.Controls.Platform;
+#endif
 
 namespace Microsoft.Maui.Platforms.Linux.Gtk4.Platform;
 
+#if NET11_0_OR_GREATER
 public sealed class GtkGesturePlatformManagerFactory : IGesturePlatformManagerFactory
 {
 	public IGesturePlatformManager CreateGesturePlatformManager(IViewHandler handler) =>
 		new GtkGesturePlatformManager(handler);
 }
+#endif
 
-internal sealed class GtkGesturePlatformManager : IGesturePlatformManager
+internal sealed class GtkGesturePlatformManager : 
+#if NET11_0_OR_GREATER
+	IGesturePlatformManager
+#else
+	IDisposable
+#endif
 {
 	readonly View _view;
 	readonly Gtk.Widget _widget;
@@ -51,4 +59,3 @@ internal sealed class GtkGesturePlatformManager : IGesturePlatformManager
 			GtkGestureExtensions.AttachGestures(_widget, _view);
 	}
 }
-#endif
