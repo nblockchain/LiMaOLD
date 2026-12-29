@@ -2,40 +2,7 @@ name: CI - Linux GTK4
 
 on:
   push:
-    branches: [main]
-    paths:
-      - '.github/workflows/ci-linux-gtk4.yml'
-      - '.github/workflows/_build.yml'
-      - '.gitattributes'
-      - 'src/DevFlow/**'
-      - 'platforms/Linux.Gtk4/**'
-      - 'platforms/Shared/Essentials*/**'
-      - 'platforms/Shared/ResourceAcceptance/**'
-      - 'platforms/Shared/Blazor/**'
-      - 'eng/**'
-      - 'Directory.Build.props'
-      - 'Directory.Build.targets'
-      - 'Directory.Packages.props'
-      - 'global.json'
-      - 'NuGet.config'
   pull_request:
-    types: [opened, synchronize, reopened, edited]
-    branches: [main, redth-net11-foundation-pr]
-    paths:
-      - '.github/workflows/ci-linux-gtk4.yml'
-      - '.github/workflows/_build.yml'
-      - '.gitattributes'
-      - 'src/DevFlow/**'
-      - 'platforms/Linux.Gtk4/**'
-      - 'platforms/Shared/Essentials*/**'
-      - 'platforms/Shared/ResourceAcceptance/**'
-      - 'platforms/Shared/Blazor/**'
-      - 'eng/**'
-      - 'Directory.Build.props'
-      - 'Directory.Build.targets'
-      - 'Directory.Packages.props'
-      - 'global.json'
-      - 'NuGet.config'
 
 jobs:
   packaging-line-endings:
