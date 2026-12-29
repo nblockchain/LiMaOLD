@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "MauiLabs.slnx",
+    "projects": [
+      "platforms/Linux.Gtk4/src/Linux.Gtk4.Essentials/Linux.Gtk4.Essentials.csproj",
+      "platforms/Linux.Gtk4/src/Linux.Gtk4/Linux.Gtk4.csproj",
+      "platforms/Linux.Gtk4/src/Linux.Gtk4.BlazorWebView/Linux.Gtk4.BlazorWebView.csproj"
+    ]
+  }
+}
+
