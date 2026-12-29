@@ -66,14 +66,16 @@ public static class GtkGestureExtensions
 	private static Gtk.EventController[] AttachTapGesture(Gtk.Widget widget, View view, TapGestureRecognizer recognizer)
 	{
 		var gesture = Gtk.GestureClick.New();
-#if NET11_0_OR_GREATER
+
 		gesture.OnReleased += (_, args) =>
-			recognizer.SendTapped(view, _ => new Point(args.X, args.Y));
-#else
-		gesture.OnReleased += (_, _) =>
-			recognizer.Command?.Execute(recognizer.CommandParameter);
-#endif
+		{
+			var point = new Point(args.X, args.Y);
+
+			recognizer.SendTapped(view, _ => point);
+		};
+
 		widget.AddController(gesture);
+
 		return [gesture];
 	}
 
