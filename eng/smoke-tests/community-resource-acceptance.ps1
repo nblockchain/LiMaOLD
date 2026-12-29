@@ -440,7 +440,7 @@ function Invoke-BackendSwitchAcceptance {
 
     Set-BackendProjects `
         -TargetFramework 'net11.0' `
-        -PackageId 'Microsoft.Maui.Platforms.Linux.Gtk4' `
+        -PackageId 'LiMa' `
         -PlatformProperties ''
     Invoke-DotNet @('restore', $consumerProject, '--configfile', $config, '--packages', $restore.FullName)
     Invoke-DotNet @('build', $consumerProject, '--no-restore', '-c', 'Release', '-m:1', '-nr:false')
@@ -468,7 +468,7 @@ function Invoke-BackendSwitchAcceptance {
 
     Set-BackendProjects `
         -TargetFramework 'net10.0' `
-        -PackageId 'Microsoft.Maui.Platforms.Linux.Gtk4' `
+        -PackageId 'LiMa' `
         -PlatformProperties '' `
         -ConsumerMauiVersion '10.0.110'
     Invoke-DotNet @('restore', $consumerProject, '--configfile', $config, '--packages', $restore.FullName)
@@ -495,7 +495,7 @@ function Invoke-BackendSwitchAcceptance {
 
     Set-BackendProjects `
         -TargetFramework 'net11.0' `
-        -PackageId 'Microsoft.Maui.Platforms.Linux.Gtk4' `
+        -PackageId 'LiMa' `
         -PlatformProperties ''
     Invoke-DotNet @('restore', $consumerProject, '--configfile', $config, '--packages', $restore.FullName)
     Invoke-DotNet @('build', $consumerProject, '--no-restore', '-c', 'Release', '-m:1', '-nr:false')
@@ -524,7 +524,7 @@ try {
     if ($Backend -in @('all', 'gtk')) {
         Invoke-BackendAcceptance `
             -Name 'gtk' `
-            -PackageId 'Microsoft.Maui.Platforms.Linux.Gtk4' `
+            -PackageId 'LiMa' `
             -Project (Join-Path $repo 'platforms\Linux.Gtk4\src\Linux.Gtk4\Linux.Gtk4.csproj') `
             -TargetFramework 'net11.0' `
             -PlatformProperties '' `
@@ -532,7 +532,7 @@ try {
 
         Invoke-BackendAcceptance `
             -Name 'gtk-net10' `
-            -PackageId 'Microsoft.Maui.Platforms.Linux.Gtk4' `
+            -PackageId 'LiMa' `
             -Project (Join-Path $repo 'platforms\Linux.Gtk4\src\Linux.Gtk4\Linux.Gtk4.csproj') `
             -TargetFramework 'net10.0' `
             -PlatformProperties '' `

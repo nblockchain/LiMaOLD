@@ -1,4 +1,4 @@
-# Microsoft.Maui.Platforms.Linux.Gtk4
+# LiMa
 
 A .NET MAUI backend for Linux, powered by **GTK4**. Run your .NET MAUI applications natively on Linux desktops with GTK4 rendering via [GirCore](https://github.com/gircore/gir.core) bindings.
 
@@ -550,7 +550,7 @@ sudo dnf install gtk4-devel webkitgtk6.0-devel \
 
 ```bash
 # Install the template
-dotnet new install Microsoft.Maui.Platforms.Linux.Gtk4.Templates --prerelease
+dotnet new install LiMa.Templates --prerelease
 
 # Create a new Linux MAUI app
 dotnet new maui-linux-gtk4 -n MyApp.Linux
@@ -563,7 +563,7 @@ by the same build. `UseMauiAppLinuxGtk4()` registers Linux Essentials, including
 `SemanticScreenReader`, without a separate reference or registration. The legacy
 `--essentials true` option emits the redundant explicit wiring for compatibility;
 `--essentials false` does not disable Essentials. Use `--blazor true` to include the BlazorWebView package and its
-`AddLinuxGtk4BlazorWebView()` registration. With the `Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView`
+`AddLinuxGtk4BlazorWebView()` registration. With the `LiMa.BlazorWebview`
 package referenced, the standard `builder.Services.AddMauiBlazorWebView()` is enough: `UseMauiAppLinuxGtk4`
 finds the package and selects its handler for `BlazorWebView`, whichever call comes first.
 `AddLinuxGtk4BlazorWebView()` and `AddMauiBlazorWebView().UsePlatformHandler<BlazorWebViewHandler>()` keep working, and a
@@ -575,7 +575,7 @@ GTK4 handler is only added after all registrations, when the app chose none.
 Add the NuGet package:
 
 ```bash
-dotnet add package Microsoft.Maui.Platforms.Linux.Gtk4 --prerelease
+dotnet add package LiMa --prerelease
 ```
 
 Then set up your entry point:
@@ -626,7 +626,7 @@ Existing `AddLinuxGtk4Essentials()` calls are safe to keep but are no longer req
 Older templates generated explicit references to both GTK4 and GTK4 Essentials.
 When both packages are present, they must resolve to the same version. If you keep
 both references, configure your dependency updater to upgrade them together.
-Otherwise, remove the explicit `Microsoft.Maui.Platforms.Linux.Gtk4.Essentials`
+Otherwise, remove the explicit `LiMa.Essentials`
 reference (and its central version pin if unused); the core package brings in the
 matching Essentials version. No change to your explicit registration call is required.
 
@@ -670,7 +670,7 @@ GTK application activation/display regression; otherwise that test is explicitly
 
 ## XAML Support
 
-`Microsoft.Maui.Platforms.Linux.Gtk4` relies on MAUI's normal transitive build assets for XAML.
+`LiMa` relies on MAUI's normal transitive build assets for XAML.
 In Linux head projects, `*.xaml` files are still collected as `MauiXaml` and compiled by MAUI's XAML build pipeline without extra package-specific overrides.
 
 ## Resource Item Support
@@ -750,7 +750,7 @@ MyApp/                              ← Your existing multi-targeted MAUI projec
     └── ...
 
 MyApp.Linux/                        ← New Linux-specific project
-├── MyApp.Linux.csproj                 (net11.0, references Microsoft.Maui.Platforms.Linux.Gtk4)
+├── MyApp.Linux.csproj                 (net11.0, references LiMa)
 ├── Program.cs                         (GtkMauiApplication entry point)
 └── MauiProgram.cs                     (builder.UseMauiAppLinuxGtk4<App>())
 ```
@@ -993,10 +993,10 @@ Linux.Gtk4.slnx                                            # Platform-local solu
 
 | Package | Purpose |
 |---|---|
-| `Microsoft.Maui.Platforms.Linux.Gtk4` | Core GTK4 backend — handlers, hosting, platform services, and the Linux Essentials dependency |
-| `Microsoft.Maui.Platforms.Linux.Gtk4.Essentials` | MAUI Essentials (clipboard, preferences, device info, etc.); included by the core package |
-| `Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView` | Blazor Hybrid support via WebKitGTK |
-| `Microsoft.Maui.Platforms.Linux.Gtk4.Templates` | `dotnet new` project templates |
+| `LiMa` | Core GTK4 backend — handlers, hosting, platform services, and the Linux Essentials dependency |
+| `LiMa.Essentials` | MAUI Essentials (clipboard, preferences, device info, etc.); included by the core package |
+| `LiMa.BlazorWebview` | Blazor Hybrid support via WebKitGTK |
+| `LiMa.Templates` | `dotnet new` project templates |
 
 ## Key Dependencies
 

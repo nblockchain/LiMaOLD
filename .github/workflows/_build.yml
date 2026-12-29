@@ -43,6 +43,10 @@ on:
         required: false
         type: boolean
         default: false
+      pack-lima:
+        type: boolean
+        default: false
+        description: 'When packing on Linux, use dotnet pack for the three LiMa runtime packages instead of Arcade.'
       build-arguments:
         required: false
         type: string
@@ -188,8 +192,8 @@ jobs:
 
       # cibuild.cmd/.sh hardcode -pack -publish, and Arcade's publish step errors out with
       # "ItemsToPush is not specified" when a filter contains nothing packable (e.g. sample
-      # app heads). Expanded here so those flags can follow the `pack` input. For pack: true
-      # callers this is the exact command cibuild runs.
+      # app heads). Let those flags follow the `pack` input, except on LiMa pushes
+      # where we pack just the three runtime projects after the build.
       - name: Build, Test and Pack (Windows)
         if: runner.os == 'Windows' && !inputs.test-only && inputs.build-target-framework == ''
         run: >
@@ -223,12 +227,40 @@ jobs:
         run: >
           ./eng/common/build.sh
           --restore --build --test --ci
-          ${{ inputs.pack && '--pack --publish' || '' }}
+          ${{ inputs.pack && !inputs.pack-lima && '--pack --publish' || '' }}
           --configuration Release
           --prepareMachine
           --projects $(pwd)/${{ inputs.project-path }}
           /p:VersionSuffix=$CI_PACKAGE_VERSION_SUFFIX
           ${{ inputs.build-arguments }}
+
+      - name: Pack LiMa NuGet packages
+        if: inputs.pack && inputs.pack-lima
+        shell: bash
+        env:
+          BASE_VERSION: '0.0.1'
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            if [[ "$GITHUB_REF_NAME" != "$BASE_VERSION" ]]; then
+              echo "::error::Git tag '$GITHUB_REF_NAME' must match BASE_VERSION '$BASE_VERSION'."
+              exit 1
+            fi
+            version="$GITHUB_REF_NAME"
+          else
+            # Resolve Fsdk with FSI's default sources, not the repo's Arcade-only feeds.
+            cp nugetPreRelease.fsx "$RUNNER_TEMP/"
+            version=$(dotnet fsi "$RUNNER_TEMP/nugetPreRelease.fsx" "$BASE_VERSION")
+          fi
+
+          if [[ ! "$version" =~ ^[0-9][0-9A-Za-z.+-]*$ ]]; then
+            echo '::error::Expected a NuGet version for the LiMa packages.'
+            exit 1
+          fi
+
+          for project in Linux.Gtk4.Essentials Linux.Gtk4 Linux.Gtk4.BlazorWebView; do
+            dotnet pack "platforms/Linux.Gtk4/src/$project/$project.csproj" \
+              --configuration Release --no-build -p:PackageVersion="$version"
+          done
 
       - name: Build targeted framework
         if: inputs.build-target-framework != ''
@@ -367,19 +399,22 @@ jobs:
             exit 1
           fi
 
+          expected_package_ids=()
           if [[ '${{ inputs.project-name }}' == 'devflow' ]]; then
             expected_package_ids=(
               Microsoft.Maui.DevFlow.Agent
               Microsoft.Maui.DevFlow.Blazor
             )
-
-            for package_id in "${expected_package_ids[@]}"; do
-              if ! find artifacts/packages -name "$package_id.[0-9]*.nupkg" -type f | grep -q .; then
-                echo "::error::Expected package '$package_id' was not produced in packages output."
-                exit 1
-              fi
-            done
+          elif [[ '${{ inputs.pack-lima }}' == 'true' ]]; then
+            expected_package_ids=(LiMa LiMa.Essentials LiMa.BlazorWebview)
           fi
+
+          for package_id in "${expected_package_ids[@]}"; do
+            if ! find artifacts/packages -name "$package_id.[0-9]*.nupkg" -type f | grep -q .; then
+              echo "::error::Expected package '$package_id' was not produced in packages output."
+              exit 1
+            fi
+          done
 
           printf '%s\n' "$produced_packages"
 

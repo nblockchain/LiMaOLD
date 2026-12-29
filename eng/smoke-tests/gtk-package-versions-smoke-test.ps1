@@ -6,7 +6,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$packageId = 'Microsoft.Maui.Platforms.Linux.Gtk4'
+$packageId = 'LiMa'
 $essentialsId = "$packageId.Essentials"
 $old = '0.1.0-preview.probe.1'
 $new = '0.1.0-preview.probe.2'
@@ -25,8 +25,9 @@ function New-ProbePackage($source, $id, $version, [bool]$current, $dependency) {
                 $writer.Write("<package><metadata><id>$id</id><version>$version</version><authors>Test</authors><description>GTK version probe</description>$dependency</metadata></package>")
             }
             finally { $writer.Dispose() }
+            $assemblyName = $id -replace '^LiMa', 'Microsoft.Maui.Platforms.Linux.Gtk4'
             foreach ($entry in $from.Entries) {
-                if ($entry.FullName -eq "lib/net11.0/$id.dll" -or
+                if ($entry.FullName -eq "lib/net11.0/$assemblyName.dll" -or
                     ($current -and $entry.Name -and $entry.FullName -like 'buildTransitive/*')) {
                     $inputStream = $entry.Open()
                     try {

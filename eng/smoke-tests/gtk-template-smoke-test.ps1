@@ -14,7 +14,7 @@ $workRoot = if ($ArtifactsDirectory) {
     Join-Path ([System.IO.Path]::GetTempPath()) "gtk-$([Guid]::NewGuid().ToString('N'))"
 }
 $templateProject = Join-Path $repoRoot 'platforms\Linux.Gtk4\templates\Linux.Gtk4.Templates.csproj'
-$packagePrefix = 'Microsoft.Maui.Platforms.Linux.Gtk4'
+$packagePrefix = 'LiMa'
 $dotnetPrefix = @()
 if ($DotNetSdkPath) {
     $dotnetPrefix = @(Join-Path $DotNetSdkPath 'dotnet.dll')
@@ -52,7 +52,7 @@ function Assert-TemplateProject {
     $references = @($project.Project.ItemGroup.PackageReference)
     $expected = @($packagePrefix)
     if ($Essentials) { $expected += "$packagePrefix.Essentials" }
-    if ($Blazor) { $expected += "$packagePrefix.BlazorWebView" }
+    if ($Blazor) { $expected += "$packagePrefix.BlazorWebview" }
     if ($references.Count -ne $expected.Count) { throw 'Unexpected package reference count' }
     foreach ($id in $expected) {
         $reference = @($references | Where-Object Include -EQ $id)
@@ -98,7 +98,7 @@ try {
             foreach ($project in @('Linux.Gtk4', 'Linux.Gtk4.Essentials', 'Linux.Gtk4.BlazorWebView')) {
                 $path = Join-Path $repoRoot "platforms\Linux.Gtk4\src\$project\$project.csproj"
                 Invoke-DotNet @('pack', $path, '-c', 'Release', '-o', $packages, '-v', 'quiet')
-                $id = "Microsoft.Maui.Platforms.$project"
+                $id = ([xml](Get-Content $path -Raw)).Project.PropertyGroup.PackageId
                 $package = Join-Path $packages "$id.$version.nupkg"
                 [xml]$backendNuspec = Read-PackageEntry $package '*.nuspec'
                 if ($backendNuspec.package.metadata.version -cne $version) {

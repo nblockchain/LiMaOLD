@@ -83,10 +83,10 @@
     </PropertyGroup>
 
     <!--
-      Check if Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView is in the resolved references.
+      Check if LiMa.BlazorWebview is in the resolved references.
       This covers both direct PackageReference and transitive dependencies.
     -->
-    <PropertyGroup Condition="@(ResolvedCompileFileDefinitions->AnyHaveMetadataValue('NuGetPackageId', 'Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView'))">
+    <PropertyGroup Condition="@(ResolvedCompileFileDefinitions->AnyHaveMetadataValue('NuGetPackageId', 'LiMa.BlazorWebview'))">
       <_AppImageNeedsWebKit>true</_AppImageNeedsWebKit>
     </PropertyGroup>
 

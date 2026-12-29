@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageType>Template</PackageType>
-    <PackageId>Microsoft.Maui.Platforms.Linux.Gtk4.Templates</PackageId>
+    <PackageId>LiMa.Templates</PackageId>
     <Version>$(PlatformMauiLinuxGtk4Version)</Version>
     <Authors>Microsoft</Authors>
     <Description>Project templates for .NET MAUI apps running on Linux with GTK4.</Description>
