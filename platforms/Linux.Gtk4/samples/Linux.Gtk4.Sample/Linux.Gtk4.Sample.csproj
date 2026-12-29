@@ -12,7 +12,7 @@
     <DefineConstants>$(DefineConstants);FONTAWESOME_SAMPLE</DefineConstants>
   </PropertyGroup>
 
-  <Import Project="..\..\src\Linux.Gtk4\buildTransitive\Microsoft.Maui.Platforms.Linux.Gtk4.props" Condition="Exists('..\..\src\Linux.Gtk4\buildTransitive\Microsoft.Maui.Platforms.Linux.Gtk4.props')" />
+  <Import Project="..\..\src\Linux.Gtk4\buildTransitive\LiMa.Platforms.Linux.Gtk4.props" Condition="Exists('..\..\src\Linux.Gtk4\buildTransitive\LiMa.Platforms.Linux.Gtk4.props')" />
 
   <ItemGroup>
     <Content Update="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
@@ -39,6 +39,6 @@
     <Compile Remove="Pages\FontAwesomePage.cs" />
   </ItemGroup>
 
-  <Import Project="..\..\src\Linux.Gtk4\buildTransitive\Microsoft.Maui.Platforms.Linux.Gtk4.targets" Condition="Exists('..\..\src\Linux.Gtk4\buildTransitive\Microsoft.Maui.Platforms.Linux.Gtk4.targets')" />
+  <Import Project="..\..\src\Linux.Gtk4\buildTransitive\LiMa.Platforms.Linux.Gtk4.targets" Condition="Exists('..\..\src\Linux.Gtk4\buildTransitive\LiMa.Platforms.Linux.Gtk4.targets')" />
 
 </Project>

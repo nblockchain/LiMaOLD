@@ -8,9 +8,9 @@ public class BuildContractTests
 	public void BuildAssets_UseVersionAppropriateContracts()
 	{
 		var props = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "BuildContracts",
-			"Microsoft.Maui.Platforms.Linux.Gtk4.props"));
+			"LiMa.Platforms.Linux.Gtk4.props"));
 		var targets = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "BuildContracts",
-			"Microsoft.Maui.Platforms.Linux.Gtk4.targets"));
+			"LiMa.Platforms.Linux.Gtk4.targets"));
 
 		Assert.Null(Element(props, "ResizetizerPlatformType"));
 		Assert.Null(Element(props, "MauiActiveBackend"));

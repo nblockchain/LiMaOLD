@@ -19,7 +19,7 @@ public sealed class ResourcePipelineOutputTests
 		foreach (var filename in new[]
 		{
 			"red.png", "OpenSans-Regular.ttf",
-			"BuildContracts/Microsoft.Maui.Platforms.Linux.Gtk4.targets",
+			"BuildContracts/LiMa.Platforms.Linux.Gtk4.targets",
 			"Microsoft.Maui.Platforms.Linux.Gtk4.Tests.dll",
 		})
 		{
